@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northline</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#">Northline</a>
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label="Switch to dark mode"
+      >
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span data-theme-label>Dark</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Field notes</p>
+        <h1>A quieter way to read the day.</h1>
+        <p class="lede">
+          Switch between light and dark whenever you want. Your choice stays on
+          this device, and the page follows your system setting until you pick one.
+        </p>
+      </section>
+
+      <section class="grid" aria-label="Highlights">
+        <article class="card">
+          <h2>Saved locally</h2>
+          <p>The theme is stored in the browser, so a refresh keeps the same look.</p>
+        </article>
+        <article class="card">
+          <h2>System aware</h2>
+          <p>Before you choose, the page matches light or dark mode on your computer.</p>
+        </article>
+        <article class="card">
+          <h2>One control</h2>
+          <p>The button in the header flips the theme and updates its own label.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Northline · theme toggle in plain JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
